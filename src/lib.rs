@@ -1,5 +1,15 @@
 use std::process::Command;
 
+#[cfg(feature = "flatpak")]
+use dconf_rs_flatpak::get_string;
+#[cfg(feature = "flatpak")]
+use dconf_rs_flatpak::set_string;
+
+#[cfg(not(feature = "flatpak"))]
+use dconf_rs::get_string;
+#[cfg(not(feature = "flatpak"))]
+use dconf_rs::set_string;
+
 /// A custom binding that was defined in custom-keybindings. Modifying these
 /// values does not change the defined values in dconf, and this is just a cached
 /// value
@@ -13,8 +23,7 @@ pub struct CustomBinding {
 
 /// Returns all currently defined bindings that were successfully queried and parsed
 pub fn get_bindings() -> Vec<CustomBinding> {
-    if let Ok(test) =
-        dconf_rs::get_string("/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings")
+    if let Ok(test) = get_string("/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings")
     {
         let test = test.replace("[", "");
         let test = test.replace("]", "");
@@ -31,9 +40,9 @@ pub fn get_bindings() -> Vec<CustomBinding> {
             .map(|v| {
                 let temp = (
                     v.clone(),
-                    dconf_rs::get_string(&format!("{}binding", v)),
-                    dconf_rs::get_string(&format!("{}command", v)),
-                    dconf_rs::get_string(&format!("{}name", v)),
+                    get_string(&format!("{}binding", v)),
+                    get_string(&format!("{}command", v)),
+                    get_string(&format!("{}name", v)),
                 );
 
                 temp
@@ -109,9 +118,9 @@ pub fn add_binding<'a>(
     after = after.replace("\"", "\'");
     after = after.replace(",", ", ");
 
-    dconf_rs::set_string(&format!("{}binding", next_new_path), &binding)?;
-    dconf_rs::set_string(&format!("{}command", next_new_path), &command)?;
-    dconf_rs::set_string(&format!("{}name", next_new_path), &name)?;
+    set_string(&format!("{}binding", next_new_path), &binding)?;
+    set_string(&format!("{}command", next_new_path), &command)?;
+    set_string(&format!("{}name", next_new_path), &name)?;
 
     // This was taken directly from dconf_rs. The set_string method was failing because it slightly modified the string.
     let mut cmd = Command::new("dconf");
