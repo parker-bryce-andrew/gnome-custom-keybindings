@@ -123,7 +123,15 @@ pub fn add_binding<'a>(
     set_string(&format!("{}name", next_new_path), &name)?;
 
     // This was taken directly from dconf_rs. The set_string method was failing because it slightly modified the string.
-    let mut cmd = Command::new("dconf");
+    #[allow(unused)]
+    let mut cmd: Command = Command::new("dconf");
+
+    #[cfg(feature = "flatpak")]
+    {
+        cmd = Command::new("flatpak-spawn");
+
+        cmd.arg("--host").arg("dconf");
+    }
 
     cmd.args(&[
         "write",
