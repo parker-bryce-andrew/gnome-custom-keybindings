@@ -1,4 +1,5 @@
 use std::process::Command;
+use std::process::Output;
 
 #[cfg(feature = "flatpak")]
 use dconf_rs_flatpak::get_string;
@@ -140,7 +141,13 @@ pub fn add_binding<'a>(
     ]);
 
     match cmd.output() {
-        Ok(_) => {}
+        Ok(output) => {
+            let temp = get_stdout(output);
+
+            if temp.contains("org.freedesktop.DBus.Error.ServiceUnknown") {
+                Err(format!("{}: {:?}", "Unable to set key".to_string(), temp))?
+            }
+        }
         Err(e) => Err(format!("{}: {e:?}", "Unable to set key".to_string()))?,
     };
 
@@ -152,4 +159,12 @@ pub fn add_binding<'a>(
     };
 
     Ok(temp)
+}
+
+fn get_stdout(output: Output) -> String {
+    let vs = output.stdout;
+    String::from_utf8(vs)
+        .unwrap()
+        .replace("\'", "")
+        .replace("\n", "")
 }
