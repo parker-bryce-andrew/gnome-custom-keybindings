@@ -144,7 +144,9 @@ pub fn add_binding<'a>(
         Ok(output) => {
             let temp = format!(
                 "status: {:?}, stdout: {:?}, stderr: {:?}",
-                output.status, output.stdout, output.stderr
+                output.status,
+                get_st_data(output.stdout),
+                get_st_data(output.stderr)
             );
 
             println!("{temp}");
@@ -166,8 +168,8 @@ pub fn add_binding<'a>(
     Ok(temp)
 }
 
-fn get_stdout(output: Output) -> String {
-    let vs = output.stdout;
+fn get_st_data(output: Vec<u8>) -> String {
+    let vs = output;
     String::from_utf8(vs)
         .unwrap()
         .replace("\'", "")
