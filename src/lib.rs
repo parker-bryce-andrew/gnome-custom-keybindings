@@ -1,4 +1,5 @@
 use std::process::Command;
+use std::process::ExitStatus;
 use std::process::Output;
 
 #[cfg(feature = "flatpak")]
@@ -10,6 +11,7 @@ use dconf_rs_flatpak::set_string;
 use dconf_rs::get_string;
 #[cfg(not(feature = "flatpak"))]
 use dconf_rs::set_string;
+use dconf_rs_flatpak::OutputReport;
 
 /// A custom binding that was defined in custom-keybindings. Modifying these
 /// values does not change the defined values in dconf, and this is just a cached
@@ -142,17 +144,18 @@ pub fn add_binding<'a>(
 
     match cmd.output() {
         Ok(output) => {
-            let temp = format!(
-                "status: {:?}, stdout: {:?}, stderr: {:?}",
-                output.status,
-                get_st_data(output.stdout),
-                get_st_data(output.stderr)
-            );
+            let temp = OutputReport::new(output);
+
+            let temp = format!("{:#?}", temp);
 
             println!("{temp}");
 
             if temp.contains("org.freedesktop.DBus.Error.ServiceUnknown") {
-                Err(format!("{}: {:?}", "Unable to set key".to_string(), temp))?
+                Err(format!(
+                    "{}: \r\n\r\n{:#?}",
+                    "Unable to set key".to_string(),
+                    temp
+                ))?
             }
         }
         Err(e) => Err(format!("{}: {e:?}", "Unable to set key".to_string()))?,
@@ -166,12 +169,4 @@ pub fn add_binding<'a>(
     };
 
     Ok(temp)
-}
-
-fn get_st_data(output: Vec<u8>) -> String {
-    let vs = output;
-    String::from_utf8(vs)
-        .unwrap()
-        .replace("\'", "")
-        .replace("\n", "")
 }

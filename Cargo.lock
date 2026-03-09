@@ -11,7 +11,7 @@ checksum = "7046468a81e6a002061c01e6a7c83139daf91b11c30e66795b13217c2d885c8b"
 [[package]]
 name = "dconf_rs_flatpak"
 version = "0.3.0"
-source = "git+ssh://git@git.andrew.cx/external/dconf_rs.git?rev=81761a5e309a00619b366f1f6f8f23d1c05fb288#81761a5e309a00619b366f1f6f8f23d1c05fb288"
+source = "git+ssh://git@git.andrew.cx/external/dconf_rs.git?rev=195167a6f18f73c803118c21bac41b2fbf42406c#195167a6f18f73c803118c21bac41b2fbf42406c"
 
 [[package]]
 name = "gnome-custom-keybindings"
