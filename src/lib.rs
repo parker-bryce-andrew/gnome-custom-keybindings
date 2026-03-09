@@ -142,7 +142,10 @@ pub fn add_binding<'a>(
 
     match cmd.output() {
         Ok(output) => {
-            let temp = get_stdout(output);
+            let temp = format!(
+                "status: {:?}, stdout: {:?}, stderr: {:?}",
+                output.status, output.stdout, output.stderr
+            );
 
             println!("{temp}");
 
