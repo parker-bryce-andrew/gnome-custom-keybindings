@@ -15,4 +15,4 @@ serde_json = "1"
 dconf_rs = "0.3.0"
 
 #[cfg(feature = "flatpak")]
-dconf_rs_flatpak = {git="ssh://git@git.andrew.cx/external/dconf_rs.git", rev="195167a6f18f73c803118c21bac41b2fbf42406c"}
+dconf_rs_flatpak = {git="ssh://git@git.andrew.cx/external/dconf_rs.git", rev="790dddbab1f7e4cf3fc14c9a8f91c825e508b150"}

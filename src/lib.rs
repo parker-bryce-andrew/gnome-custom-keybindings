@@ -144,9 +144,9 @@ pub fn add_binding<'a>(
 
     match cmd.output() {
         Ok(output) => {
-            let temp = OutputReport::new(output);
+            let temp1 = OutputReport::new(output);
 
-            let temp = format!("{:#?}", temp);
+            let temp = format!("{:#?}", temp1);
 
             println!("{temp}");
 
@@ -154,7 +154,7 @@ pub fn add_binding<'a>(
                 Err(format!(
                     "{}: \r\n\r\n{:#?}",
                     "Unable to set key".to_string(),
-                    temp
+                    temp1
                 ))?
             }
         }
