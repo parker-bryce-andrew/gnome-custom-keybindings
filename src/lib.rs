@@ -144,6 +144,8 @@ pub fn add_binding<'a>(
         Ok(output) => {
             let temp = get_stdout(output);
 
+            println!("{temp}");
+
             if temp.contains("org.freedesktop.DBus.Error.ServiceUnknown") {
                 Err(format!("{}: {:?}", "Unable to set key".to_string(), temp))?
             }
