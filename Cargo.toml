@@ -2,6 +2,8 @@
 name = "gnome-custom-keybindings"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
+description = "This is used to add keybindings for custom shortcuts on Gnome. See the `cargo doc` for more information."
 
 [features]
 default = []
