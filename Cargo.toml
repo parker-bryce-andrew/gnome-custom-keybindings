@@ -15,4 +15,4 @@ serde_json = "1"
 dconf_rs = "0.3.0"
 
 #[cfg(feature = "flatpak")]
-dconf_rs_flatpak = {git="https://github.com/parker-andrew-forks/dconf_rs.git", rev="790dddbab1f7e4cf3fc14c9a8f91c825e508b150"}
+dconf_rs_flatpak = "0.3.0"
