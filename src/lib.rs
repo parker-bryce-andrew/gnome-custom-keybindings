@@ -1,5 +1,7 @@
 use std::process::Command;
+#[allow(unused)]
 use std::process::ExitStatus;
+#[allow(unused)]
 use std::process::Output;
 
 #[cfg(feature = "flatpak")]
